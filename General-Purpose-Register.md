@@ -1,4 +1,4 @@
-The main purpose of the register is to load and store 8-bit values, output them on [Main Bus](wiki/Main-Bus) or [ALU Argument Buse](wiki/ALU-Arg-Bus) when necessary.
+The main purpose of the register is to load and store 8-bit values, output them on [Main Bus](wiki/Main-Bus) or [ALU Argument Bus](ALU-Arg-Bus) when necessary.
 
 # Size and layout
 
