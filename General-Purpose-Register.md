@@ -7,13 +7,16 @@ the [Main Bus](Main-Bus). Additionally there were 8 LEDs to show the current dat
 directly to internal state of 2 registers.
 
 My version follows the same basic structure (although it is a PCB and uses 74HC- series logic). However, there are improvements on how registers
-are connected to the [ALU](Arithmetic-Logic-Unit). 
+are connected to the [ALU](Arithmetic-Logic-Unit).
 
 ## Double-latching
 
-Instead of allowing to "tap" into the register's internal state, there's additional D flip-fop stage, loading values from primary register on
+Instead of allowing to "tap" into the register's internal state, there's additional stage of D flip-flops, loading values from primary register on
 [Inverted Clock](Clock). This allows register to load a new value on raising edge of the clock, but still provide the previous value to
-the [ALU](Arithmetic-Logic-Unit). 
+the [ALU](Arithmetic-Logic-Unit). This way the output of [ALU](Arithmetic-Logic-Unit) remains unchanged, regardless if it was loaded into one
+of registers, supplying the input.
+
+
 
 ## Dual ALU output
 
@@ -25,13 +28,12 @@ directly-accessible registers.
 
 # Layout
 
-Board is 62.2 x 21.6 mm, with pin headers placed on the back of, so that it can be plugged into a breadboard. It occupies 24 x 8 point rectangle,
+Board is 62.2 x 21.6 mm, with pin headers placed on the back, so that it can be plugged into a breadboard. It occupies 24 x 8 point rectangle,
 taking up a bit less than a half of breadboard and allowing 2 rows on the top and bottom for wiring.
 
-The pinout is as follows:
+The pinout is as follows (all pins, except 35 and 36, shows their physical location):
 [[Symbols/Register.png]]
 
-* **VCC** and **GND** - power supply connections. Pins 33, 34, 35, 36 are arranged in a 2x2 layout, pin 35 occupying same column as 33. Similarly for VCC;
 * **OUT** - enable output to the [Main Bus](Main-Bus);
 * **LOAD** - load from to the [Main Bus](Main-Bus). The actual load will occur on rising edge of CLK;
 * **L_OUT** - enable output on Left Argument side of [ALU Argument Bus](ALU-Arg-Bus);
@@ -42,6 +44,7 @@ The pinout is as follows:
 * **R0..7** - output to the Right Argument side of [ALU Argument Bus](ALU-Arg-Bus);
 * **L0..7** - output to the Left Argument side of [ALU Argument Bus](ALU-Arg-Bus);
 * **BUS0..7** - connection to the [Main Bus](Main-Bus);
+* **VCC** and **GND** - power supply connections. Pins 33, 34, 35, 36 are arranged in a 2x2 layout, pin 35 occupying same column as 33. Similarly for VCC;
 
 # Revisions
 * v1.0 - initial build
