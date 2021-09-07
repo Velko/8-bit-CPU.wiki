@@ -5,7 +5,7 @@ The CPU is inspired by [series of videos](https://eater.net/8bit) by Ben Eater, 
 
 # Modules
 * [General Purpose Register](General-Purpose-Register)
-* [Arithmetic Unit](Arithmetic-Unit) - part of ALU, performing additions and subtractions
-* [Logic Unit](Logic-Unit) - part of ALU, performing bitwise AND and OR operations
+* [Arithmetic Unit](Arithmetic-Logic-Unit#arithmetic-unit) - part of ALU, performing additions and subtractions
+* [Logic Unit](Arithmetic-Logic-Unit#arithmetic-unit) - part of ALU, performing bitwise AND and OR operations
 * [Flags Register](Flags-Register)
 * [Program Counter](Program-Counter)
