@@ -35,7 +35,7 @@ The pinout is as follows (all pins, except 35 and 36, shows their physical locat
 [[Symbols/Register.png]]
 
 * **OUT** - enable output to the [Main Bus](Main-Bus);
-* **LOAD** - load from to the [Main Bus](Main-Bus). The actual load will occur on rising edge of CLK;
+* **LOAD** - load from the [Main Bus](Main-Bus). The actual load will occur on rising edge of CLK;
 * **L_OUT** - enable output on Left Argument side of [ALU Argument Bus](ALU-Arg-Bus);
 * **R_OUT** - enable output on Right Argument side of [ALU Argument Bus](ALU-Arg-Bus);
 * **CLK** - clock input;
