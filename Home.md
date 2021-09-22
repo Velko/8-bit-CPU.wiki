@@ -9,3 +9,8 @@ The CPU is inspired by [series of videos](https://eater.net/8bit) by Ben Eater, 
 * [Logic Unit](Arithmetic-Logic-Unit#arithmetic-unit) - part of ALU, performing bitwise AND and OR operations
 * [Flags Register](Flags-Register)
 * [Program Counter](Program-Counter)
+
+# Programming model
+* [Registers](Registers)
+* [Instruction set](Instructions)
+
