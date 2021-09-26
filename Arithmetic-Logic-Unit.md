@@ -9,6 +9,26 @@ Carry-In also creates a number of useful operations: ADC, SBB, INC, DEC.
 
 Instead of using popular all-in-one ALU chips (74xx181), the ALU is a combination of several modules, connected in parallel.
 
+# Layout
+
+All boards are 62.2 x 21.6 mm, with pin headers placed on the back, so that them can be plugged into a breadboard. They occupy
+24 x 8 point rectangle, taking up a bit less than a half of breadboard and allowing 2 rows on the top and bottom for wiring.
+
+The pinout is as follows (all pins, except 35 and 36, shows their physical location):
+[[Symbols/ALU.png]]
+
+* **OUT** - enable output to the [Main Bus](Main-Bus);
+* **ALT** - alternate function. The exact meaning depends on module: subtract, or, swap, invert;
+* **CI** - Carry In signal;
+* **V** - signed oVerflow flag output;
+* **CO** - Carry Out flag output;
+* **Z** - Zero flag. As it is actually calculated by [Flags Register](Flags-Register), this is an input used only to illuminate a LED;
+* **R0..7** - input of the Right Argument side from [ALU Argument Bus](ALU-Arg-Bus). Some modules may have reduced pin count here;
+* **L0..7** - input of the Left Argument side from [ALU Argument Bus](ALU-Arg-Bus);
+* **BUS0..7** - output to the [Main Bus](Main-Bus);
+* **VCC** and **GND** - power supply connections. Pins 33, 34, 35, 36 are arranged in a 2x2 layout, pin 35 occupying same column as 33. Similarly for VCC;
+
+# Modules
 ## Arithmetic Unit
 
 The Arithmetic Unit is an ALU module, that performs addition and subtraction. It is the equivalent of whole ALU circuit in
