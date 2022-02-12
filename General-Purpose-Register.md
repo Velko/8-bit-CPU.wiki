@@ -46,5 +46,9 @@ The pinout is as follows (all pins, except 35 and 36, shows their physical locat
 * **BUS0..7** - connection to the [Main Bus](Main-Bus);
 * **VCC** and **GND** - power supply connections. Pins 33, 34, 35, 36 are arranged in a 2x2 layout, pin 35 occupying same column as 33. Similarly for VCC;
 
+# Schematics
+
+[[Schematics/Register.png]]
+
 # Revisions
 * v1.0 - initial build
