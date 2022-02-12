@@ -42,6 +42,10 @@ Ben's design. There are, however, some changes and additions.
   board, that has to be be filled for either _Z80_ or _6205_ mode. Former inverts the carry-in and carry-out, when subtraction
   is performed. Latter passes it through as-is.
 
+### Schematics
+
+[[Schematics/AUnit.png]]
+
 ### Revisions
 * v1.0 - initial build
 * v1.1 - fixed footprints (board was never manufactured)
@@ -51,6 +55,10 @@ Ben's design. There are, however, some changes and additions.
 
 The Logic Unit is an ALU module, that performs bitwise AND and OR operations. Module itself does not produce any flags,
 delegating Z and N calculations to [Flags register](Flags-Register).
+
+### Schematics
+
+[[Schematics/LUnit.png]]
 
 ### Revisions
 * v1.0 - initial build
