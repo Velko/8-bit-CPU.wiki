@@ -15,6 +15,7 @@ The CPU is inspired by [series of videos](https://eater.net/8bit) by Ben Eater, 
 * [Address Calculator](Address-Calculator)
 * [Stack Pointer](Stack-Pointer)
 * [Link Register](Link-Register)
+* [Numeric Output Register](Output-Register)
 
 # Programming model
 * [Registers](Registers)
