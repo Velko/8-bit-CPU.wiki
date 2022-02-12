@@ -11,6 +11,10 @@ The CPU is inspired by [series of videos](https://eater.net/8bit) by Ben Eater, 
 * [Inversion Unit](Arithmetic-Logic-Unit#inversion-unit) - part of ALU, performing bitwise XOR and NOT operations
 * [Flags Register](Flags-Register)
 * [Program Counter](Program-Counter)
+* [Transfer Register](Transfer-Register)
+* [Address Calculator](Address-Calculator)
+* [Stack Pointer](Stack-Pointer)
+* [Link Register](Link-Register)
 
 # Programming model
 * [Registers](Registers)
