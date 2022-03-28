@@ -3,6 +3,9 @@
 The CPU is inspired by [series of videos](https://eater.net/8bit) by Ben Eater, but there are
 [numerous changes and upgrades](The-Story), making the design to drift more and more away from the original. 
 
+# Architecture
+
+[Overall Architecture](Overall-Architecture)
 
 # Modules
 * [General Purpose Register](General-Purpose-Register)
