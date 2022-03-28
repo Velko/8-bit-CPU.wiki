@@ -14,7 +14,11 @@ Clock
 So I ordered a bunch of chips, breadboards and other parts and got cracking. Had some fun building a Clock module.
 Learned some lessons about floating inputs and current-limiting resistors. Even on my first module I could not
 restrain myself from doing things slightly differently. Instead of using 555 timer in bi-stable mode, I built an
-SR-latch out of NOR gates.
+SR-latch out of NOR gates. Instead of adding additional chip for OR gates, I re-used remaining NORs to get the same
+result.
+
+Later I realized that instead of using 2 AND + NOR + NOT, I can "merge" the signals using 3 NAND gates. And use 556 timer
+to reduce chip count even further.
 
 Display module and EEPROM writer
 ================================
@@ -39,11 +43,126 @@ room for 4 more modes, but currently those are unused.
 Register
 ========
 
-Building a register module was mostly uneventful.
+Building a register module was mostly uneventful. It's just 74HC245, pair of 74HC173 and some LEDs. What can go wrong?
+
+Still, here I had an idea that I could use Arduino to test the module thoroughly. The plan was to build a big all-in-one
+sketch, that checks module(s) and reports if something does not behave as expected.
+
+Program Counter
+===============
+
+Right from the start I knew I want PC to be at least 8 bits. So I built it using 2 74HC161 counters. Built it now, because
+I did not want to build another copy of Register. Will temporarily use this as "B" register for ALU input.
 
 
-PCBs
-====
+ALU & Flags
+===========
+
+The next in line was ALU. As I had plans for future expansion, I decided to build flags register separately, and take input
+for Zero flag calculation from Main Bus, not from adder outputs directly. Then I can check anything on the Bus for 0.
+
+Then I also want Carry-in. It is very useful, when one has to calculate values wider than 8 bits. Simply add lowest bytes,
+store Carry, then use it as additional input for next upper byte and so on.
+
+Then there's subtraction. Turns out the carry may have different approaches there, I chose to implement it as [Borrow](https://en.wikipedia.org/wiki/Carry_flag) bit.
+Basically it means that the bit should be inverted on input and output.
+
+On top of that I decided to also implement [oVerflow](https://en.wikipedia.org/wiki/Overflow_flag) flag. It could be handy in
+signed arithmetic.
+
+There's one more low-hanging fruit: Negative flag, which basically is bit 7 of the ALUs output.
+
+As a result I built an ALU that supports Add/Subtract with or without Carry/Borrow and Flags register with 4 flags: C, V, Z, N.
+
+Extended my testing sketch to run various arithmetic scenarios and check the results. To know if flags are calculated properly,
+I used some AVR assembly code to pull them from Arduino's flag register. Arduino's core is also a CPU, featuring flags register,
+so if my ALU and Arduino calculates exact results from same arguments, it must be correct.
+
+
+
+PCBs #1
+=======
 
 I wanted to be able to plug the modules into breadboard. I went for a board size, a bit shorter than half of a 
 breadboard (so that 2 of them could be inserted) and allows some rows on the top and bottom for wiring.
+
+As the ALU board contains the most chips, I started with that, to see if the size is viable. I had to put parts on
+both sides, routing was a nightmare. In retrospect I shouldn't have tortured myself with 2-layer board.
+
+For registers I actually did some straight-to-PCB re-design, adding second-stage latches and dual ALU outputs.
+Flags was not that bad, but still not a walk in the park. Here I also added an option to output and load flag bits
+to and from the bus - it may be useful if I wanted to save/restore or otherwise manipulate them directly.
+
+Once the boards were finished, ordered and arrived, I had to solder them. Turns out, SMD soldering is easier than
+it may seem. At least when using 0805 and SOIC parts. Encountered some design errors, but nothing too bad.
+
+ALU block v2
+============
+
+Now I had a pair of registers, ALU and Flags implemented on breadboard-compatible PCBs. The breadboard-only build took
+4 breadboards, now the number is reduced to 2. There's potential for more features, but temporarily I wired it to behave
+exactly as breadboard version (fixed ALU inputs, etc.)
+
+Here I found out that my testing approach, using one "megasketch" that covers everything was not such a bright idea. Sure,
+it could tell that everything is fine or detect that something is not. But when it comes down to detecting the cause,
+it was not too helpful. The common approach is to write more tests to narrow it down, ability to do that quickly is the key.
+Waiting for Arduino to re-flash and run all the tests over and over was too tiresome.
+
+I came up with alternative approach: write an Arduino sketch that receives low-level commands and do the rest of the logic
+PC-side in Python. Wrote some "client" utilities for manual testing and re-implemented tests using Python unit-test
+frameworks. First I tried built-in _unittest_ module, later switched to _pytest_ as there are more useful features.
+
+Python-assembly
+===============
+
+For tests I had already started to write convenience functions, like _ldi()_ (load immediate), _add()_, etc. sending
+appropriate sequence of commands to Arduino to achieve the desired operation. And then it hit me: those functions looks
+a lot like assembly instructions, and sequence of commands is actually microcode.
+
+I decided that it would be nice to pack the sequences of commands in a Python arrays or something, so that they can be later
+used to generate microcode ROMs.
+
+Memory
+======
+
+Sieve of Eratosthenes
+=====================
+
+Generating machine code
+=======================
+
+Instruction fetch
+=================
+
+ROM & Bootloader
+================
+
+Quarter-clock
+=============
+
+Standalone run
+==============
+
+In-Arduino emulator
+===================
+
+ALU backplane and PCB updates
+=============================
+
+CustomASM
+=========
+
+Memory architecture experiments
+===============================
+
+Transfer register & Logic Unit
+==============================
+
+Emulator in Verilog
+===================
+
+Extended opcodes
+================
+
+IDE & Debugger
+==============
