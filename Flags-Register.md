@@ -14,3 +14,8 @@ independent module, that is connected to the [Main Bus](Main-Bus).
 # Schematics
 
 [[Schematics/Flags.png]]
+
+# Revisions
+* v1.0 - initial build
+* v2.0 - fixed footprints, Carry-In as pass-through (board was never manufactured)
+* v2.1 - re-routed as 4-layer board

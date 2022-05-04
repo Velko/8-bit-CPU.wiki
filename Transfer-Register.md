@@ -17,3 +17,6 @@ configured while soldering as follows:
 * HIGH board, populate 8 leftmost Address Bus pins; for additional mechanical support can also populate
   2 rightmost Address Bus pins, but make sure that solder jumpers are left open;
 
+# Revisions
+* v1.0 - initial build
+* v1.1 - fix ALOAD/MLOAD selection, 2 jumpers for HIGH/LOW (board yet to manufacture)
