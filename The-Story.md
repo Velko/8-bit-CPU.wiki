@@ -74,6 +74,9 @@ There's one more low-hanging fruit: Negative flag, which basically is bit 7 of t
 
 As a result I built an ALU that supports Add/Subtract with or without Carry/Borrow and Flags register with 4 flags: C, V, Z, N.
 
+While trying to wire up the thing for testing, I discovered that Arduino has not enough pins to drive all the control lines. Solution
+was easy - add some 74HC595 serial-to-parallel shift registers and wire them to Arduino's SPI unit.
+
 Extended my testing sketch to run various arithmetic scenarios and check the results. To know if flags are calculated properly,
 I used some AVR assembly code to pull them from Arduino's flag register. Arduino's core is also a CPU, featuring flags register,
 so if my ALU and Arduino calculates exact results from same arguments, it must be correct.
@@ -157,12 +160,50 @@ Generating machine code
 I was very proud of my Prime Sieve program, but it would be more interesting if I could somehow convert it into machine
 code binary. So I could run it on my computer, when it's capable.
 
+I came to idea about different "backends". One can execute my _add()_, _jmp()_ and other Python-assembly functions directly
+on hardware. Another one could just write appropiate bytes into a file.
+
+There's a catch, however. The code is executed in loops, and there are conditionals. I do not need any of that, just run straight
+through the program and write down what's called. By using Python AST module, I managed to "flatten" the program structure and place
+additional markers to make that possible.
+
 
 Instruction fetch
 =================
 
+There's program binary to load into memory. I need a Program Counter to keep track of current location and Instruction Register to
+fetch the instruction into.
+
+I had already built a breadboard with counters, I used it as register B temporarily. Now it's time to take it out from a drawer and
+wire in for intended purpose.
+
+Then there's Instruction Register. In my architecture the instruction opcode is full 8 bits. There's no immediate constant embedded
+in the instruction byte. That simplifies things a bit, because now there's no need for IR to output anything back to Bus, ever.
+
+As a result, I could simply use another of my Register boards for the purpose, just keep the extra controls disconnected.
+
+The value in Instruction Register together with Flags is what drives the Control Logic. Before I start to build that part, I'd like
+to emulate the behaviour using Arduino. So, I need a way to read the value from the IR. I decided to wire 74HCT165 parallel-to-serial
+shift register (I had unused one lying in my drawer) to read the value of IR through the SPI channel.
+
+Once that was wired up, I wrote a piece of code to emulate the behaviour of the Control Logic. I could say, that from this point
+my build could run machine code on itself. Just the Control Logic was an emulation.
+
+
 ROM & Bootloader
 ================
+
+I was not in mood for any DIP-switch memory programming. Besides, my best demo program - Sieve of Eratosthenes was about 180 bytes long.
+Entering it would be tiresome and error-prone.
+
+Instead I decided to add another EEPROM to the Memory module. This EEPROM should contain the code. But how do I run the code from
+EEPROM and also be able to use RAM?
+
+When playing with Chip Enable signals, I constructed a mode, where all reads comes from EEPROM, but all writes goes into RAM.
+A write-only memory does not sound very useful, piece of code that can run using registers only can copy contents from EEPROM into RAM.
+
+Then I can switch back to "normal mode" for program execution.
+
 
 Quarter-clock
 =============
