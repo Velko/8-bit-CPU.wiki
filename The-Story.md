@@ -125,11 +125,38 @@ used to generate microcode ROMs.
 Memory
 ======
 
+Instead of using exotic 74189 memory chips I decided to go with a "regular" 62256 SRAM. One difference is that it has
+capacity for 32 KiB, but I can always tie the extra address lines to GND. Another thing is that there are bi-directional
+data pins (in contrast, 74189 has separate in and out data pins). It took some time to figure out the correct controls,
+but it works very well with 74HC245, which is bi-directional buffer.
+
+For Memory Address Register, I just used another of my register boards. Since I'm not planning to do any manual DIP-switch
+programming, I connected it directly. When there will be memory programming, it will have to go through MAR and Main Bus.
+
+Obviously, I could extend my test suite with memory system checks.
+
 Sieve of Eratosthenes
 =====================
 
+
+I had both memory and ALU block connected to my Arduino test module, in total: a pair of GP registers, ALU, Flags and RAM.
+The Output module also could be easily connected. I got a feeling that there is enough hardware to do something more
+interesting. It can do any kind of calculations, store and recall data, even show some numbers to the "user". Only there
+is no control circuitry. However, it was connected to Arduino and Python code in my test suite already did all sorts of
+manipulations.
+
+So, why not to try implement some sort of algorithm? Fibonacci sequence felt too simple, so I took an inspiration from
+James Sharman and decided to implement Sieve of Eratosthenes.
+
+I started with "reference implementation" in C, once that worked, started to translate it to my Python-assembly. Very
+interesting process, as along the way I had to "invent" necessary instructions and ways to handle loops and jumps.
+
 Generating machine code
 =======================
+
+I was very proud of my Prime Sieve program, but it would be more interesting if I could somehow convert it into machine
+code binary. So I could run it on my computer, when it's capable.
+
 
 Instruction fetch
 =================
