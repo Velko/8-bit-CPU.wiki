@@ -24,10 +24,10 @@
 | OUT      | imm, r       | Output              |       |    1   | Output value of r to port #imm |
 | IN       | r, imm       | Character output    |       |    1   | Input value from port #imm to r |
 | ST       | addr, r      | Store               |       |    3   | Store value of r at memory address addr |
-| STX      | addr, ri, r  | Store indexed       |       |    4   | Store value of r at memory address addr + ri |
+| STX      | addr, ri, r  | Store indexed ****  |       |    4   | Store value of r at memory address addr + ri |
 | LD       | rd, addr     | Load                |   ZN  |    3   | Load value from memory address addr into rd | 
-| LDX      | rd, addr, ri | Load indexed        |   ZN  |    4   | Load value from memory address addr + ri into rd |
-| TSTX     | addr, ri     | Test indexed        |   ZN  |    4   | Test value at memory address addr + ri, update Z and N flags |
+| LDX      | rd, addr, ri | Load indexed  ****  |   ZN  |    4   | Load value from memory address addr + ri into rd |
+| TSTX     | addr, ri     | Test indexed ****   |   ZN  |    4   | Test value at memory address addr + ri, update Z and N flags |
 | JMP      | addr         | Jump                |       |  2/3*  | Unconditional jump to addr |
 | BEQ      | addr         | Branch if equal     |       | 1/2/3**| Jump to addr if Z flag is set |
 | BNE      | addr         | Branch if not equal |       | 1/2/3**| Jump to addr if Z flag is clear |
@@ -43,8 +43,8 @@
 | RET      |              | Return              |       |    1   | Jump to address in LR |
 | BRK      |              | Breakpoint          |       |    1   | Switch the clock to manual mode |
 | HLT      |              | Halt                |       |    1   | Stop the clock |
-| LDR      | rd, ra, imm  | Load relative       |   ZN  |    3   | Load value from memory address ra + imm into rd |
-| STR      | ra, imm, r   | Store relative      |       |    3   | Store value of r into memory address ra + imm |
+| LDR      | rd, ra, imm  | Load relative ****  |   ZN  |    3   | Load value from memory address ra + imm into rd |
+| STR      | ra, imm, r   | Store relative **** |       |    3   | Store value of r into memory address ra + imm |
 | LCMP     | r0, r1       | Logical Compare     |   ZN  |    1   | AND registers, only update flags |
 
 
@@ -54,6 +54,7 @@ Notes:
   takes less program space but has short (+/- 128 byte) target range. Absolute can reach all address space;
 * \** branch not taken is shorter by 1 cycle, rules about relative/absolute target selection also applies;
 * *** longer when saving/restoring 16-bit address register;
+* **** LDX, STX uses index as unsigned, LDR, STR - as signed
 
 Legend:
 * **rd** - destination register
