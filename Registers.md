@@ -2,12 +2,12 @@
 
 ## General Purpose registers
 
-There are 4 general purpose registers exposed for instructions: A, B, C and D. They all are 8-bit registers, can be used on either side of [ALU](Arithmetic-Logic-Unit) operations.
+There are 4 [General Purpose registers](General-Purpose-Register) exposed for instructions: A, B, C and D. They all are 8-bit registers, can be used on either side of [ALU](Arithmetic-Logic-Unit) operations.
 
 ## Program Counter
 
-The Program Counter is a special purpose register that points at current point in program memory. It is a 16-bit register that advances automatically. It can not be manipulated directly, 
-but jump, branching, subroutine calls and returns modifies it as needed.
+The [Program Counter](Program-Counter) is a special purpose register that points at current point in program memory. It is a 16-bit register that advances automatically.
+It can not be manipulated directly, but jump, branching, subroutine calls and returns modifies it as needed.
 
 ## Link Register
 
