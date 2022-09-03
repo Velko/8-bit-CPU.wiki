@@ -11,5 +11,9 @@ Ben's original version revolves around single 8-bit bus. This design extends tha
 
 [[Diagrams/Architecture.svg]]
 
-Diagram features some optional components like _Debug Module_ and _Character I/O_, former is not strictly necessary for CPUs operation,
-latter is not fully formulated and exists as a virtual character-output port only.
+Diagram features some optional components like _Debug Module_ and _Temp Register_, former is not strictly
+necessary for CPUs operation, it is not decided if there will be latter - the current [Instruction set](Instructions) philosophy
+does not call for one, but it is easy to include in case that changes.
+
+ There's also _External I/O devices_, which are not core part of the CPU.
+ 
