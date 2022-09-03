@@ -24,4 +24,5 @@ The CPU is inspired by [series of videos](https://eater.net/8bit) by Ben Eater, 
 # Programming model
 * [Registers](Registers)
 * [Instruction set](Instructions)
+* [Input/Output](Input-Output)
 

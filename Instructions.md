@@ -21,8 +21,8 @@
 | SWAP     | r            | Swap                |  CZN  |    1   | Swap nibbles (bits 0..3 and 4..7)
 | CMP      | r0, r1       | Numeric Compare     | VCZN  |    1   | Compare (subtract) registers, only update flags |
 | MOV      | rd, r        | Move                |       |    1   | Copy value of r to rd |
-| OUT      | imm, r       | Output              |       |    1   | Output value of r to port #imm |
-| IN       | r, imm       | Character output    |       |    1   | Input value from port #imm to r |
+| OUT      | imm, r       | Output              |       |    2   | Output value of r to port #imm |
+| IN       | r, imm       | Input               |       |    2   | Input value from port #imm to r |
 | ST       | addr, r      | Store               |       |    3   | Store value of r at memory address addr |
 | STX      | addr, ri, r  | Store indexed ****  |       |    4   | Store value of r at memory address addr + ri |
 | LD       | rd, addr     | Load                |   ZN  |    3   | Load value from memory address addr into rd | 
