@@ -4,6 +4,7 @@
 | -------- | ------------ | ------------------- | ----- | ------ | ----------- |
 | NOP      |              | No operation        |       |    1   | Do nothing  |
 | LDI      | rd, imm      | Load immediate      |       |    1   | Load immediate into rd |
+| HLT      |              | Halt                |       |    1   | Stop the clock |
 | ADD      | rd, r        | Add                 | VCZN  |    1   | Add r to rd |
 | ADC      | rd, r        | Add with carry      | VCZN  |    1   | Add with carry r to rd |
 | SUB      | rd, r        | Subtract            | VCZN  |    1   | Subtract r from rd |
@@ -42,11 +43,19 @@
 | CALL     | addr         | Call subroutine     |       |  3/4*  | Jump to addr, place return address into LR |
 | RET      |              | Return              |       |    1   | Jump to address in LR |
 | BRK      |              | Breakpoint          |       |    1   | Switch the clock to manual mode |
-| HLT      |              | Halt                |       |    1   | Stop the clock |
+| LEA      | addr, ra     | Load address        |       |    3   | Load address into address register |
 | LDR      | rd, ra, imm  | Load relative ****  |   ZN  |    3   | Load value from memory address ra + imm into rd |
 | STR      | ra, imm, r   | Store relative **** |       |    3   | Store value of r into memory address ra + imm |
 | LCMP     | r0, r1       | Logical Compare     |   ZN  |    1   | AND registers, only update flags |
-
+| LPI      | r, ra        | Load + pointer inc. |   ZN  |    1   | Load from address in *ra* and increment *ra* afterwards |
+| ADDI     | r, imm       | Add immediate       | VCZN  |    2   | Add Immediate |
+| ADCI     | r, imm       | Add imm. with carry | VCZN  |    2   | Add Immediate with carry |
+| SUBI     | r, imm       | Subtract immediate  | VCZN  |    2   | Subtract Immediate |
+| CMPI     | r, imm       | Compare immdiate    | VCZN  |    2   | Compare (subtract) imm. from register, only update flags |
+| SBBI     | r, imm       | Sub. imm. borrow    | VCZN  |    2   | Subtract Immediate with Borrow |
+| ANDI     | r, imm       | AND with immediate  |   ZN  |    2   | AND register with immediate |
+| ORI      | r, imm       | OR with immediate   |   ZN  |    2   | OR register with immediate |
+| XORI     | r, imm       | XOR with immediate  |   ZN  |    2   | XOR register with immediate |
 
 Notes:
 * fetch stage for each instruction takes one additional cycle;

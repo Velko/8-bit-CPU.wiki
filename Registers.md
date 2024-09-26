@@ -24,7 +24,11 @@ initialization SP has to be loaded with memory address for end of the stack.
 
 Push operation is implemented as decrement, then store. This means that memory at initial address will not be overwritten by first push.
 
-Registers that can be stored to and restored from are: general purpose registers (A, B, C, D), LR and Flags.
+Registers that can be stored to and restored from are: general purpose registers (A, B, C, D), LR. SDP, TDP and Flags.
+
+## Source and Target Data Pointers
+
+A pair of 16-bit registers that are dedicated for sequential memory read and write operations. Instructions for them comes with optional post-load or post-store increment.
 
 
 ## Flags
