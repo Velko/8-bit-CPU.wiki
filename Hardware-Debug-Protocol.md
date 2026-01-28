@@ -38,4 +38,8 @@ Commands consist from a single letter code, optionally followed by a decimal tex
 |    r     | Control Word |                | Read contents of Instruction Register |
 |    R     |              | Stop reason    | Switch to Run mode                    |
 |    Z     |              |                | Reset hardware                        |
-|    Q     |              |                | Shutdown (emulator)                   |
+|    W     | List* 1      |                | Write memory (batched)                |
+
+
+The **W** arguments is a ; separated list of numbers, containing a Control Word for memory write, starting address and arbitary amount of
+byte data to be written. The byte values must be in range [0..256), a value outside this range denotes end of the list.
