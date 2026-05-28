@@ -47,7 +47,7 @@ the protocol, it is calculated based on the pins.yaml configuration file, which 
 The **Stop reason** is a string, describing the reason for stopping the processor. It can be one of:
     * #HLT - processor halted by HLT instruction
     * #BRK - processor stopped by BRK instruction
-    * #FOUT#<port>#<value> - processor produced an output by writing a byte to an output port
+    * #OUT#<port>#<value> - processor produced an output by writing a byte to an output port
 The **W List** argument is a ; separated list of numbers, containing a Control Word for memory write, starting address and arbitary amount of
 byte data to be written. The byte values must be in range [0..FF], a value outside this range denotes end of the list. It is recommended
 to limit the byte data to ~128 bytes, to not overwhelm the receiver buffer. For the flow control, the response is sent only after the whole
