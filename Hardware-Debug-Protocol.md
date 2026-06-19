@@ -25,7 +25,7 @@ Commands consist from a single letter command code, optionally followed by a hex
 | -------- | ------------ | -------------- | ------------------------------------- |
 |    I     |     -        | Device string  | Identify                              |
 |    A     |  Number      |      -         | Assert to Address Bus                 |
-|    a     |     -        | Number         | Read value from Address Bus           | 
+|    a     |     -        | Number         | Read value from Address Bus           |
 |    B     |  Number      |      -         | Assert to Main Bus                    |
 |    b     |     -        | Number         | Read value from Main Bus              |
 |    s     |     -        | Flags          | Read current flags                    |
@@ -40,15 +40,20 @@ Commands consist from a single letter command code, optionally followed by a hex
 |    R     |              | Stop reason    | Switch to Run mode                    |
 |    Z     |              |                | Reset hardware                        |
 |    W     | List         | #W             | Write memory (batched)                |
+|    E     | Channel, Port|                | Register output Endpoint              |
 
 
 The **Control Word** is a hexadecimal number, specifying which modules should be enabled. The exact meaning of the bits is not defined in
 the protocol, it is calculated based on the pins.yaml configuration file, which defines the pinout and on/off states of each module.
+
 The **Stop reason** is a string, describing the reason for stopping the processor. It can be one of:
     * #HLT - processor halted by HLT instruction
     * #BRK - processor stopped by BRK instruction
     * #OUT#<port>#<value> - processor produced an output by writing a byte to an output port
+
 The **W List** argument is a ; separated list of numbers, containing a Control Word for memory write, starting address and arbitary amount of
 byte data to be written. The byte values must be in range [0..FF], a value outside this range denotes end of the list. It is recommended
 to limit the byte data to ~128 bytes, to not overwhelm the receiver buffer. For the flow control, the response is sent only after the whole
 batch is processed. The the sender should wait for it before sending the next batch.
+
+The **Endpoint** command is used to register an output port, which the Debug module will send output data to. The argument consists of a channel number and a port number, separated by a semicolon. The first number is the output channel, and the second number is an UDP port number, that will receive output data sent to an emulated output device. This allows to create a "side channel" for output data, which does not conform to this protocol. For example, it could send raw UART data. Current IO architecture allows to have up to 16 devices (each can have up to 16 sub-ports). The channel number 0 is reserved for the main output port, which is used by default and is expected to conform to the protocol.
