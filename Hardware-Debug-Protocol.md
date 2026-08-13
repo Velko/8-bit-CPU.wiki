@@ -35,7 +35,7 @@ Commands consist from a single letter command code, optionally followed by a hex
 |    N     |              |                | NOP - do nothing                      |
 |    c     |              |                | Issue Primary Clock pulse             |
 |    C     |              |                | Issue Secondary Clock pulse           |
-|    T     |              | #T             | Clock tick (Primary then Secondary)   |
+|    T     |              | [Stop reason]#T| Clock tick (Primary then Secondary)   |
 |    r     | Control Word |                | Read contents of Instruction Register |
 |    R     |              | Stop reason    | Switch to Run mode                    |
 |    Z     |              |                | Reset hardware                        |
@@ -50,6 +50,8 @@ The **Stop reason** is a string, describing the reason for stopping the processo
     * #HLT - processor halted by HLT instruction
     * #BRK - processor stopped by BRK instruction
     * #OUT#<port>#<value> - processor produced an output by writing a byte to an output port
+
+The **T** command is used to issue a clock tick. The response to that is an optional Stop reason message, followed by #T. The Stop reason message is sent only if the tick produced a stop condition (HLT, BRK or output). The #T message is always sent to indicate that the tick command has been completed.
 
 The **W List** argument is a ; separated list of numbers, containing a Control Word for memory write, starting address and arbitary amount of
 byte data to be written. The byte values must be in range [0..FF], a value outside this range denotes end of the list. It is recommended
